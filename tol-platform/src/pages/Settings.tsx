@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { recordAccountActivity } from '../lib/activity'
 import { EBONYI_LGAS, NICHES, NICHE_CATEGORIES } from '../data/reference'
+import { useThemePreference } from '../components/ThemeContext'
 import './Settings.css'
 
 type ProfileForm = {
@@ -63,6 +64,7 @@ const activityDescription = (activity: ActivityRecord) => {
 }
 
 export default function Settings() {
+  const { preference, storageError, setPreference } = useThemePreference()
   const [status, setStatus] = useState<PageStatus>(supabase ? 'loading' : 'unconfigured')
   const [userId, setUserId] = useState('')
   const [userEmail, setUserEmail] = useState('')
@@ -356,8 +358,33 @@ export default function Settings() {
     <div className="settings-page">
       <header className="settings-heading">
         <h1>Settings</h1>
-        <p className="muted">Manage your profile, password, and session.</p>
+        <p className="muted">Manage your appearance, profile, password, and session.</p>
       </header>
+
+      <section className="card settings-card settings-appearance" aria-labelledby="appearance-title">
+        <h2 id="appearance-title">Appearance</h2>
+        <p className="muted">Choose how TOL looks on this device.</p>
+        <label htmlFor="theme-preference">Color theme</label>
+        <select
+          id="theme-preference"
+          value={preference}
+          onChange={(event) => {
+            const value = event.currentTarget.value
+            if (value === 'light' || value === 'dark' || value === 'system') {
+              setPreference(value)
+            }
+          }}
+        >
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System default</option>
+        </select>
+        {storageError && (
+          <p className="alert alert-error" role="alert">
+            The theme changed for this session, but this browser could not save your preference.
+          </p>
+        )}
+      </section>
 
       {status === 'loading' && <p>Loading account settings…</p>}
       {status === 'unconfigured' && (

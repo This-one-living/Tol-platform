@@ -32,7 +32,7 @@
 }
 
 .notification-item:hover { border-color: var(--primary-border); }
-.notification-item.is-unread { background: #fcf9ff; border-color: var(--primary-border); }
+.notification-item.is-unread { background: var(--primary-soft); border-color: var(--primary-border); }
 
 .notification-icon {
   display: grid;

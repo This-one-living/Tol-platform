@@ -4,7 +4,7 @@
 .row{grid-template-columns:1fr 1fr;gap:12px}
 .tol-form input,.tol-form select,.filters input,.filters select{padding:10px 12px;border:1px solid var(--border);border-radius:8px;font:inherit}
 .btn-primary{background:var(--primary);color:#fff;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
-.btn-outline{background:#fff;color:var(--primary);border:1px solid var(--primary);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.btn-outline{background:var(--surface);color:var(--primary);border:1px solid var(--primary);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
 .btn-outline:disabled{opacity:.6;cursor:default}
 .muted{color:var(--text-muted);font-size:.85rem}.error{color:var(--danger)}
 .filters{grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:16px}

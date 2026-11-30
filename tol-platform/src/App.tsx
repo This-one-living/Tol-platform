@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.tsx'
+import { ThemeProvider } from './components/ThemeProvider.tsx'
 import Auth from './pages/Auth.tsx'
 import Home from './pages/Home.tsx'
 import Discover from './pages/Discover.tsx'
@@ -23,27 +24,29 @@ const isProfileComplete = () => {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Navigate to="/auth" replace />} />
-        <Route path="/auth" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Auth />} />
-        <Route path="/login" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Auth />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
+    <ThemeProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Navigate to="/auth" replace />} />
+          <Route path="/auth" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Auth />} />
+          <Route path="/login" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Auth />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
-        <Route element={<Layout />}>
-          <Route path="/home" element={<Home />} />
-          <Route path="/discover" element={<Discover />} />
-          <Route path="/connections" element={<Connections />} />
-          <Route path="/notifications" element={<Notifications />} />
-          <Route path="/messages" element={<Messages />} />
-          <Route path="/communities" element={<Communities />} />
-          <Route path="/token-coin" element={<TokenCoin />} />
-          <Route path="/settings" element={<Settings />} />
-        </Route>
+          <Route element={<Layout />}>
+            <Route path="/home" element={<Home />} />
+            <Route path="/discover" element={<Discover />} />
+            <Route path="/connections" element={<Connections />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/messages" element={<Messages />} />
+            <Route path="/communities" element={<Communities />} />
+            <Route path="/token-coin" element={<TokenCoin />} />
+            <Route path="/settings" element={<Settings />} />
+          </Route>
 
-        <Route path="/signup" element={<Signup />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="/signup" element={<Signup />} />
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   )
 }

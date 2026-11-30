@@ -103,7 +103,7 @@
 .login-photo {
   width: 100%;
   height: 310px;
-  border: 5px solid #fff;
+  border: 5px solid var(--surface);
   border-radius: 20px;
   object-fit: cover;
   object-position: center 43%;
@@ -167,7 +167,7 @@
   padding: clamp(26px, 4vw, 40px);
   border: 1px solid var(--border);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 24px 70px rgba(17, 17, 17, 0.11), 0 3px 8px rgba(17, 17, 17, 0.04);
 }
 
@@ -243,7 +243,7 @@
 .login-card-divider span {
   position: relative;
   padding: 0 12px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text-muted);
   font-size: 0.72rem;
   font-weight: 700;

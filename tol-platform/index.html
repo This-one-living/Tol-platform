@@ -7,6 +7,17 @@
     <meta name="theme-color" content="#6b21a8" />
     <meta name="description" content="This One Living — connect, discover, and grow with your community." />
     <title>This One Living</title>
+    <script>
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let preference = null;
+      try {
+        preference = localStorage.getItem('tol_theme_preference');
+      } catch (error) {
+        console.warn('Could not read the saved theme preference.', error);
+      }
+      const isDark = preference === 'dark' || (preference !== 'light' && systemPrefersDark);
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    </script>
   </head>
   <body>
     <div id="root"></div>
