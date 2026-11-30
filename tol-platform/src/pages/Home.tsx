@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Heart, MessageCircle, Send, Share2, Trash2 } from 'lucide-react'
+import { Coins, Heart, MessageCircle, Send, Share2, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import './Home.css'
 
@@ -284,6 +284,19 @@ export default function Home() {
         </div>
         <Link className="btn btn-secondary" to="/discover">Find people</Link>
       </header>
+
+      <aside className="feed-earn-card" aria-labelledby="feed-earn-title">
+        <span className="feed-earn-icon"><Coins size={21} aria-hidden="true" /></span>
+        <div className="feed-earn-copy">
+          <h2 id="feed-earn-title">How to earn TOL Coins</h2>
+          <p>
+            Send at least one message in a minute in a one-to-one chat with an accepted connection.
+            Earn 0.1 TOL for each qualifying minute, once per minute, up to 144 TOL per Lagos-local day.
+            Receiving messages does not earn coins.
+          </p>
+        </div>
+        <Link className="feed-earn-link" to="/token-coin">View balance and activity</Link>
+      </aside>
 
       {error && <p className="alert alert-error" role="alert">{error}</p>}
       {notice && <p className="feed-notice" role="status">{notice}</p>}
