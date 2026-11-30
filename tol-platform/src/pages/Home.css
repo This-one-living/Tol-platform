@@ -20,6 +20,54 @@
   margin: 0;
 }
 
+.feed-earn-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+}
+
+.feed-earn-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--primary);
+}
+
+.feed-earn-copy {
+  flex: 1;
+}
+
+.feed-earn-copy h2 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+
+.feed-earn-copy p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .86rem;
+}
+
+.feed-earn-link {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: .86rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.feed-earn-link:hover {
+  text-decoration: underline;
+}
+
 .feed-eyebrow {
   margin: 0 0 5px;
   color: var(--primary);
@@ -286,6 +334,14 @@
     flex: 0 0 auto;
     padding: 8px 10px;
     font-size: .82rem;
+  }
+
+  .feed-earn-card {
+    flex-wrap: wrap;
+  }
+
+  .feed-earn-link {
+    margin-left: 53px;
   }
 
   .feed-post-header {
