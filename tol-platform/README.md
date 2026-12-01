@@ -50,6 +50,8 @@ Apply [`src/lib/supabase/migrations/005-social-marketplace-rewards.sql`](./src/l
 
 Members earn 0.1 TOL Coin for each minute in which they send at least one text message in a one-to-one chat with an accepted connection. The daily limit is 1,440 qualifying minutes (144 TOL Coins). One TOL Coin has a reference value of ₦4 (₦0.40 per qualifying minute); checkout and redemption show as coming soon.
 
+Apply [`src/lib/supabase/migrations/007-social-coin-rewards.sql`](./src/lib/supabase/migrations/007-social-coin-rewards.sql) after `006`. Members then earn 1 TOL for publishing a post, 0.1 TOL for liking, 0.2 TOL for commenting, and 0.1 TOL for sharing. Social rewards have no daily cap; each like and share per post can only earn once. Rewards are credited by database triggers and appear in the TOL Coin ledger.
+
 The Home feed supports text posts, likes, comments, and sharing.
 
 ## Notifications and browser push

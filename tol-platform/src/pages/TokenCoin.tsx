@@ -10,6 +10,11 @@ type TokenSummary = {
   per_minute: number
   naira_per_token: number
   daily_cap_minutes: number
+  social_earnings_today: number
+  social_post_reward: number
+  social_like_reward: number
+  social_comment_reward: number
+  social_share_reward: number
   redemption_status: string
 }
 
@@ -144,7 +149,7 @@ export default function TokenCoin() {
         <div>
           <p className="token-eyebrow">YOUR COMMUNITY REWARDS</p>
           <h1>TOL Coin</h1>
-          <p className="muted">Earn TOL Coins through qualifying one-to-one conversations.</p>
+          <p className="muted">Earn TOL Coins through conversations and community activity.</p>
         </div>
         <span className="token-heading-icon"><Coins size={24} /></span>
       </header>
@@ -170,9 +175,19 @@ export default function TokenCoin() {
         </article>
         <article className="token-stat card">
           <span className="token-stat-icon"><Sparkles size={19} /></span>
-          <p className="token-stat-label">Earning rate</p>
+          <p className="token-stat-label">Message earning rate</p>
           <strong>{formatTokens(Number(summary.per_minute))} <span>TOL</span></strong>
-          <small>₦0.40 per minute; up to {formatTokens(maxDailyCoins)} TOL Coins per day</small>
+          <small>Up to {formatTokens(maxDailyCoins)} TOL Coins per Nigeria-local day</small>
+        </article>
+        <article className="token-stat card">
+          <span className="token-stat-icon"><Coins size={19} /></span>
+          <p className="token-stat-label">Social earnings today</p>
+          <strong>{formatTokens(Number(summary.social_earnings_today))} <span>TOL</span></strong>
+          <small>
+            Post {formatTokens(Number(summary.social_post_reward))}; like {formatTokens(Number(summary.social_like_reward))};
+            {' '}comment {formatTokens(Number(summary.social_comment_reward))}; share {formatTokens(Number(summary.social_share_reward))}.
+            {' '}No daily cap.
+          </small>
         </article>
         <article className="token-stat card">
           <span className="token-stat-icon"><Coins size={19} /></span>
@@ -191,7 +206,7 @@ export default function TokenCoin() {
         </div>
         {activityError && <p className="alert alert-error" role="alert">{activityError}</p>}
         {!activityError && entries.length === 0 && (
-          <p className="token-empty">No activity yet. Send a text message in a qualifying one-to-one chat to earn TOL Coins.</p>
+          <p className="token-empty">No activity yet. Chat with a connection or participate in the social feed to earn TOL Coins.</p>
         )}
         {!activityError && entries.length > 0 && (
           <ul className="token-entry-list">
@@ -224,6 +239,8 @@ export default function TokenCoin() {
           <p>
             A qualifying minute needs at least one text message sent in a one-to-one chat with an accepted connection.
             You earn 0.1 TOL Coin once per qualifying minute, up to 1,440 minutes (144 TOL Coins) per Nigeria-local day.
+            You also earn TOL Coins for publishing a post, liking or commenting on someone else's post, and sharing a post.
+            Each like or share on a post can earn once; social rewards have no daily cap.
             One TOL Coin has a reference value of ₦4. Checkout and redemption are coming soon.
           </p>
         </div>
