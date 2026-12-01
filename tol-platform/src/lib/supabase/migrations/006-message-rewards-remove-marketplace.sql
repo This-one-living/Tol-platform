@@ -26,7 +26,7 @@ drop table if exists public.marketplace_listings;
 insert into public.platform_settings (key, value, note) values
   ('token_per_minute', 0.1, 'TOL Coins per qualifying message minute'),
   ('naira_per_token', 4, 'Reference value only; redemption is coming soon'),
-  ('token_daily_minute_cap', 1440, 'Maximum qualifying message minutes credited per Lagos-local day')
+  ('token_daily_minute_cap', 1440, 'Maximum qualifying message minutes credited per Nigeria-local day')
 on conflict (key) do update set value = excluded.value, note = excluded.note;
 
 -- Works with both the legacy sender/recipient message row and the current

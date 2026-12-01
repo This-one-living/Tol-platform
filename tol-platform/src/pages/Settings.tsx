@@ -2,13 +2,14 @@ import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } fr
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { recordAccountActivity } from '../lib/activity'
-import { EBONYI_LGAS, NICHES, NICHE_CATEGORIES } from '../data/reference'
+import { NIGERIAN_STATES, NICHES, NICHE_CATEGORIES } from '../data/reference'
 import { useThemePreference } from '../components/ThemeContext'
 import './Settings.css'
 
 type ProfileForm = {
   full_name: string
   phone: string
+  state: string
   lga: string
   community: string
   niche: string
@@ -18,7 +19,10 @@ type ProfileForm = {
   skills: string
 }
 
-type ProfileRecord = Omit<ProfileForm, 'interests' | 'skills'> & {
+type ProfileRecord = Omit<ProfileForm, 'interests' | 'skills' | 'state' | 'lga' | 'community'> & {
+  state: string | null
+  lga: string | null
+  community: string | null
   interests: string[] | null
   skills: string[] | null
   avatar_url: string | null
@@ -36,6 +40,7 @@ type ActivityRecord = {
 const emptyProfile: ProfileForm = {
   full_name: '',
   phone: '',
+  state: '',
   lga: '',
   community: '',
   niche: '',
@@ -154,6 +159,7 @@ export default function Settings() {
         setProfile({
           full_name: record.full_name ?? '',
           phone: record.phone ?? '',
+          state: record.state ?? '',
           lga: record.lga ?? '',
           community: record.community ?? '',
           niche: record.niche ?? '',
@@ -243,8 +249,9 @@ export default function Settings() {
         profile_data: {
           full_name: profile.full_name.trim(),
           phone: profile.phone.trim(),
-          lga: profile.lga,
-          community: profile.community.trim(),
+          state: profile.state || null,
+          lga: profile.lga.trim() || null,
+          community: profile.community.trim() || null,
           niche: profile.niche,
           category: profile.category || null,
           other_niche: profile.niche === 'Other' ? profile.other_niche.trim() || null : null,
@@ -426,18 +433,24 @@ export default function Settings() {
               </label>
               <div className="row">
                 <label>
-                  LGA
-                  <select required value={profile.lga} onChange={setField('lga')}>
-                    <option value="">Select LGA</option>
-                    {profile.lga && !EBONYI_LGAS.includes(profile.lga) && <option value={profile.lga}>{profile.lga}</option>}
-                    {EBONYI_LGAS.map((item) => <option key={item} value={item}>{item}</option>)}
+                  State (optional)
+                  <select value={profile.state} onChange={setField('state')}>
+                    <option value="">Not listed</option>
+                    {profile.state && !NIGERIAN_STATES.includes(profile.state) && (
+                      <option value={profile.state}>{profile.state}</option>
+                    )}
+                    {NIGERIAN_STATES.map((item) => <option key={item} value={item}>{item}</option>)}
                   </select>
                 </label>
                 <label>
-                  Community / town
-                  <input required value={profile.community} onChange={setField('community')} />
+                  LGA (optional)
+                  <input value={profile.lga} onChange={setField('lga')} />
                 </label>
               </div>
+              <label>
+                City / town (optional)
+                <input value={profile.community} onChange={setField('community')} />
+              </label>
               <label>
                 Major niche
                 <select required value={profile.niche} onChange={setField('niche')}>

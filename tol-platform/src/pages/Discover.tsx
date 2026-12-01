@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { UserPlus } from 'lucide-react'
 import { supabase } from '../lib/supabase'
-import { EBONYI_LGAS, NICHES } from '../data/reference'
+import { NIGERIAN_STATES, NICHES } from '../data/reference'
 import './Discover.css'
 
 type DiscoverProfile = {
@@ -12,6 +12,7 @@ type DiscoverProfile = {
   niche: string | null
   category: string | null
   other_niche: string | null
+  state: string | null
   lga: string | null
   community: string | null
   skills: string[]
@@ -22,7 +23,9 @@ type NetworkRequest = {
   requester_id: string
   full_name: string
   niche: string | null
+  state: string | null
   lga: string | null
+  community: string | null
   created_at: string
 }
 
@@ -36,7 +39,7 @@ export default function Discover() {
   const [userId, setUserId] = useState('')
   const [search, setSearch] = useState('')
   const [niche, setNiche] = useState('')
-  const [lga, setLga] = useState('')
+  const [state, setState] = useState('')
   const [profiles, setProfiles] = useState<DiscoverProfile[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -115,7 +118,7 @@ export default function Discover() {
         const { data, error: searchError } = await client.rpc('search_discover_profiles', {
           search_text: search.trim(),
           niche_filter: niche || null,
-          lga_filter: lga || null,
+          state_filter: state || null,
         })
         if (!active) return
         if (searchError) {
@@ -137,7 +140,7 @@ export default function Discover() {
       active = false
       window.clearTimeout(timeout)
     }
-  }, [lga, niche, search, status, userId])
+  }, [state, niche, search, status, userId])
 
   const updateSearch = (value: string) => {
     setSearch(value)
@@ -151,8 +154,8 @@ export default function Discover() {
     setError('')
   }
 
-  const updateLga = (value: string) => {
-    setLga(value)
+  const updateState = (value: string) => {
+    setState(value)
     setLoading(true)
     setError('')
   }
@@ -218,7 +221,7 @@ export default function Discover() {
                   <div className="discover-request-copy">
                     <strong>{request.full_name}</strong>
                     <span className="person-meta">
-                      {[request.niche, request.lga].filter(Boolean).join(' · ') || 'TOL member'}
+                      {[request.niche, request.state, request.lga, request.community].filter(Boolean).join(' · ') || 'TOL member'}
                     </span>
                   </div>
                   <Link to="/connections" className="discover-request-review">
@@ -243,9 +246,9 @@ export default function Discover() {
           <option value="">All niches</option>
           {NICHES.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
-        <select value={lga} onChange={(event) => updateLga(event.target.value)} aria-label="Filter by LGA">
-          <option value="">Any LGA</option>
-          {EBONYI_LGAS.map((item) => <option key={item} value={item}>{item}</option>)}
+        <select value={state} onChange={(event) => updateState(event.target.value)} aria-label="Filter by state">
+          <option value="">Anywhere in Nigeria</option>
+          {NIGERIAN_STATES.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
       </div>
 
@@ -281,7 +284,7 @@ export default function Discover() {
           <div className="people-grid">
             {!loading && discoverProfiles.map((profile) => {
               const role = profile.category || profile.other_niche || profile.niche || 'TOL member'
-              const location = [profile.community, profile.lga].filter(Boolean).join(' · ')
+              const location = [profile.community, profile.lga, profile.state].filter(Boolean).join(' · ')
               return (
                 <article key={profile.profile_id} className="person-card card">
                   <div className="avatar">{initials(profile.full_name)}</div>

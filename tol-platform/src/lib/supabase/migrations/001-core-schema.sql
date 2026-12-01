@@ -8,7 +8,7 @@ create extension if not exists pg_trgm;
 -- ---------------------------------------------------------------- reference
 create table public.lgas (
   name  text primary key,
-  state text not null default 'Ebonyi'
+  state text not null
 );
 
 -- Towns/communities under an LGA (frontend queries this as `communities`)
@@ -56,9 +56,10 @@ create table public.profiles (
   id          uuid primary key references auth.users(id) on delete cascade,
   full_name   text not null check (char_length(full_name) between 2 and 100),
   phone       text not null,
-  state       text not null default 'Ebonyi',
-  lga         text not null references public.lgas(name) on update cascade,
-  community   text not null,
+  country     text not null default 'Nigeria',
+  state       text,
+  lga         text,
+  community   text,
   niche       text not null references public.niches(name) on update cascade,
   category    text,
   other_niche text,
@@ -304,7 +305,7 @@ $$;
 -- ----------------------------------------------------------------- discovery
 -- Public-safe projection: NO phone. Use this (not `profiles`) for discovery.
 create view public.public_profiles as
-  select p.id, p.full_name, p.avatar_url, p.bio, p.state, p.lga, p.community,
+  select p.id, p.full_name, p.avatar_url, p.bio, p.country, p.state, p.lga, p.community,
          p.niche, p.category, p.other_niche, p.interests, p.skills,
          p.network_list_visibility, p.created_at
     from public.profiles p

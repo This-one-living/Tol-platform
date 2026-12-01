@@ -1,22 +1,21 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { EBONYI_LGAS, NICHES, NICHE_CATEGORIES } from '../data/reference';
+import { NIGERIAN_STATES, NICHES, NICHE_CATEGORIES } from '../data/reference';
 
 type FormState = {
   full_name: string; phone: string; email: string; password: string; confirm: string;
-  lga: string; community: string; niche: string; category: string; other_niche: string;
+  state: string; lga: string; community: string; niche: string; category: string; other_niche: string;
   interests: string; skills: string;
 };
 
 const empty: FormState = {
   full_name: '', phone: '', email: '', password: '', confirm: '',
-  lga: '', community: '', niche: '', category: '', other_niche: '', interests: '', skills: '',
+  state: '', lga: '', community: '', niche: '', category: '', other_niche: '', interests: '', skills: '',
 };
 
 export default function Signup() {
   const [f, setF] = useState<FormState>(empty);
-  const [communities, setCommunities] = useState<string[]>([]);
   const [photoPreview, setPhotoPreview] = useState<string>('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -25,14 +24,9 @@ export default function Signup() {
     const value = e.target.value;
     setF((prev) => {
       const next = { ...prev, [k]: value };
-      if (k === 'lga') next.community = '';
       if (k === 'niche') next.category = '';
       return next;
     });
-    if (k === 'lga') {
-      setCommunities([]);
-      setError('');
-    }
   };
   const isOther = f.niche === 'Other';
   const categories = f.niche && f.niche !== 'Other' ? NICHE_CATEGORIES[f.niche] ?? [] : [];
@@ -48,24 +42,6 @@ export default function Signup() {
     reader.onload = () => setPhotoPreview(String(reader.result || ''));
     reader.readAsDataURL(file);
   };
-
-  // When the LGA changes, reset the community and load that LGA's communities
-  useEffect(() => {
-    if (!f.lga || !supabase) return;
-
-    let active = true;
-    void (async () => {
-      try {
-        const { data, error: communitiesError } = await supabase
-          .from('communities').select('name').eq('lga', f.lga).order('name');
-        if (communitiesError) throw communitiesError;
-        if (active) setCommunities((data ?? []).map((c: { name: string }) => c.name));
-      } catch (communitiesError) {
-        if (active) setError(communitiesError instanceof Error ? communitiesError.message : 'Could not load communities.');
-      }
-    })();
-    return () => { active = false; };
-  }, [f.lga]);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -105,8 +81,8 @@ export default function Signup() {
 
       const list = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean);
       const { error: profErr } = await supabase.from('profiles').insert({
-        id: data.user.id, full_name: f.full_name, phone: f.phone, state: 'Ebonyi',
-        lga: f.lga, community: f.community || 'Other',
+        id: data.user.id, full_name: f.full_name, phone: f.phone, state: f.state || null,
+        lga: f.lga.trim() || null, community: f.community.trim() || null,
         niche: f.niche, category: f.category || null, other_niche: isOther ? f.other_niche : null,
         interests: list(f.interests), skills: list(f.skills),
       });
@@ -133,7 +109,9 @@ export default function Signup() {
   return (
     <form className="tol-form" onSubmit={submit}>
       <h1>Create your TOL account</h1>
-      <p className="muted">No email or SMS verification needed. Your phone and email stay private.</p>
+      <p className="muted">
+        Connect with members across Nigeria. Location details are optional; your phone and email stay private.
+      </p>
 
       <label>Full name<input required value={f.full_name} onChange={set('full_name')} /></label>
       <label>Phone number<input required type="tel" value={f.phone} onChange={set('phone')} /></label>
@@ -156,20 +134,18 @@ export default function Signup() {
         </div>
       )}
 
-      <label>State<input value="Ebonyi" disabled /></label>
+      <label>State (optional)
+        <select value={f.state} onChange={set('state')}>
+          <option value="">Select state</option>
+          {NIGERIAN_STATES.map((state) => <option key={state}>{state}</option>)}
+        </select>
+      </label>
       <div className="row">
-        <label>LGA where you live now
-          <select required value={f.lga} onChange={set('lga')}>
-            <option value="">Select LGA</option>
-            {EBONYI_LGAS.map((l) => <option key={l}>{l}</option>)}
-          </select>
+        <label>LGA (optional)
+          <input value={f.lga} onChange={set('lga')} />
         </label>
-        <label>Community / town
-          <select required value={f.community} onChange={set('community')} disabled={!f.lga}>
-            <option value="">{f.lga ? 'Select community' : 'Choose an LGA first'}</option>
-            {communities.map((c) => <option key={c}>{c}</option>)}
-            <option value="Other">Other (admin will review)</option>
-          </select>
+        <label>City / town (optional)
+          <input value={f.community} onChange={set('community')} />
         </label>
       </div>
 
@@ -190,7 +166,7 @@ export default function Signup() {
         </label>
       )}
       <p className="muted">
-        You’ll automatically join the General community and groups for your selected niche and LGA.
+        You’ll automatically join the General community and groups for your selected niche.
         You can join other communities from the Communities page.
       </p>
       <label>Interests (comma separated)<input value={f.interests} onChange={set('interests')} /></label>

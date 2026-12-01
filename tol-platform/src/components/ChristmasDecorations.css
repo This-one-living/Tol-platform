@@ -1,0 +1,53 @@
+.christmas-decorations {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  height: 15px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-garland {
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid #17633a;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0 8px,
+    rgba(23, 99, 58, 0.72) 8px 10px,
+    transparent 10px 18px
+  );
+}
+
+.christmas-ornament {
+  position: absolute;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: #b42332;
+  box-shadow: 0 1px 5px rgba(180, 35, 50, 0.45);
+}
+
+.christmas-ornament::before {
+  position: absolute;
+  bottom: 100%;
+  left: 2px;
+  width: 1px;
+  height: 4px;
+  background: #b08a32;
+  content: '';
+}
+
+.christmas-ornament:nth-child(2) { left: 5%; }
+.christmas-ornament:nth-child(3) { left: 14%; background: #d6ad42; }
+.christmas-ornament:nth-child(4) { left: 23%; }
+.christmas-ornament:nth-child(5) { left: 32%; background: #d6ad42; }
+.christmas-ornament:nth-child(6) { left: 41%; }
+.christmas-ornament:nth-child(7) { left: 50%; background: #d6ad42; }
+.christmas-ornament:nth-child(8) { left: 59%; }
+.christmas-ornament:nth-child(9) { left: 68%; background: #d6ad42; }
+.christmas-ornament:nth-child(10) { left: 77%; }
+.christmas-ornament:nth-child(11) { left: 86%; background: #d6ad42; }
+.christmas-ornament:nth-child(12) { left: 95%; }

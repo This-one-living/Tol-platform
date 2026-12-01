@@ -291,7 +291,7 @@ export default function Home() {
           <h2 id="feed-earn-title">How to earn TOL Coins</h2>
           <p>
             Send at least one message in a minute in a one-to-one chat with an accepted connection.
-            Earn 0.1 TOL for each qualifying minute, once per minute, up to 144 TOL per Lagos-local day.
+            Earn 0.1 TOL for each qualifying minute, once per minute, up to 144 TOL per Nigeria-local day.
             Receiving messages does not earn coins.
           </p>
         </div>

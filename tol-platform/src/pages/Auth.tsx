@@ -111,7 +111,7 @@ export default function Auth() {
           <p className="login-eyebrow">YOUR PEOPLE. YOUR PLACE TO GROW.</p>
           <h1 id="login-hero-title">Great things happen when we <span>grow together.</span></h1>
           <p className="login-story-copy">
-            Meet people across Ebonyi State, share what you know, and find new
+            Meet people across Nigeria, share what you know, and find new
             opportunities in a community built to help everyone move forward.
           </p>
           <div className="login-illustration-wrap">
@@ -122,7 +122,7 @@ export default function Auth() {
             />
             <div className="login-image-caption">
               <span className="login-caption-icon"><UsersRound size={18} /></span>
-              <span><strong>Rooted in community</strong><small>Connected across Ebonyi</small></span>
+              <span><strong>Rooted in community</strong><small>Connected across Nigeria</small></span>
             </div>
             <a
               className="login-photo-credit"
@@ -206,7 +206,7 @@ export default function Auth() {
           <article className="login-feature">
             <span className="login-feature-icon"><Compass size={22} /></span>
             <h3>Discover new paths</h3>
-            <p>Explore the people, groups, and ideas creating momentum across Ebonyi.</p>
+            <p>Explore the people, groups, and ideas creating momentum across Nigeria.</p>
           </article>
           <article className="login-feature">
             <span className="login-feature-icon"><MessageCircle size={22} /></span>

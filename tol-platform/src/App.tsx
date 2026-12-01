@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.tsx'
 import { ThemeProvider } from './components/ThemeProvider.tsx'
+import ChristmasDecorations from './components/ChristmasDecorations.tsx'
 import Auth from './pages/Auth.tsx'
 import Home from './pages/Home.tsx'
 import Discover from './pages/Discover.tsx'
@@ -26,6 +27,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
+        <ChristmasDecorations />
         <Routes>
           <Route path="/" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Navigate to="/auth" replace />} />
           <Route path="/auth" element={isProfileComplete() ? <Navigate to="/home" replace /> : <Auth />} />

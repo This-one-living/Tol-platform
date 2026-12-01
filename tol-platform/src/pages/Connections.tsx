@@ -8,7 +8,9 @@ type ConnectionProfile = {
   user_id: string
   full_name: string
   phone: string | null
+  state: string | null
   lga: string | null
+  community: string | null
   niche: string | null
   skills: string[]
   interests: string[]
@@ -19,7 +21,9 @@ type NetworkRequest = {
   requester_id: string
   full_name: string
   niche: string | null
+  state: string | null
   lga: string | null
+  community: string | null
   created_at: string
 }
 
@@ -158,7 +162,7 @@ export default function Connections() {
                 <div>
                   <h3>{request.full_name}</h3>
                   <p className="person-meta">
-                    {[request.niche, request.lga].filter(Boolean).join(' · ') || 'TOL member'}
+                    {[request.niche, request.state, request.lga, request.community].filter(Boolean).join(' · ') || 'TOL member'}
                   </p>
                 </div>
                 <div className="network-request-actions">
@@ -205,7 +209,7 @@ export default function Connections() {
             >
               <span className="connection-card-copy">
                 <strong>{connection.full_name}</strong>
-                <span>{[connection.niche, connection.lga].filter(Boolean).join(' · ') || 'TOL member'}</span>
+                <span>{[connection.niche, connection.state, connection.lga, connection.community].filter(Boolean).join(' · ') || 'TOL member'}</span>
               </span>
               <ArrowUpRight size={19} aria-hidden="true" />
             </button>
@@ -233,8 +237,16 @@ export default function Connections() {
 
             <dl className="connection-details">
               <div>
+                <dt>State</dt>
+                <dd>{selected.state || 'Not listed'}</dd>
+              </div>
+              <div>
                 <dt>LGA</dt>
                 <dd>{selected.lga || 'Not listed'}</dd>
+              </div>
+              <div>
+                <dt>City / town</dt>
+                <dd>{selected.community || 'Not listed'}</dd>
               </div>
               <div>
                 <dt>Niche</dt>

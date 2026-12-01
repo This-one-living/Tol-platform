@@ -223,7 +223,7 @@ export default function TokenCoin() {
           <h2>How TOL Coins are earned</h2>
           <p>
             A qualifying minute needs at least one text message sent in a one-to-one chat with an accepted connection.
-            You earn 0.1 TOL Coin once per qualifying minute, up to 1,440 minutes (144 TOL Coins) per Lagos-local day.
+            You earn 0.1 TOL Coin once per qualifying minute, up to 1,440 minutes (144 TOL Coins) per Nigeria-local day.
             One TOL Coin has a reference value of ₦4. Checkout and redemption are coming soon.
           </p>
         </div>

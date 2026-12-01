@@ -18,7 +18,7 @@ Apply [`supabase/migrations/20261116000000_discover_profile_search.sql`](./supab
 
 ## Built-in communities setup
 
-Apply [`supabase/migrations/20261116000001_builtin_community_groups.sql`](./supabase/migrations/20261116000001_builtin_community_groups.sql) to seed one group per niche and LGA and enable private user memberships, group counts, and join/leave actions. Then apply [`supabase/migrations/20261117000000_general_community.sql`](./supabase/migrations/20261117000000_general_community.sql). It adds the permanent General community, enrolls existing members, and automatically enrolls new profiles in General plus their selected niche and LGA groups. Members can join other groups from the Communities page.
+Apply [`supabase/migrations/20261116000001_builtin_community_groups.sql`](./supabase/migrations/20261116000001_builtin_community_groups.sql) and then [`supabase/migrations/20261117000000_general_community.sql`](./supabase/migrations/20261117000000_general_community.sql) to enable private memberships, group counts, and join/leave actions. The nationwide migration below removes the legacy LGA groups; General and niche communities remain.
 
 ## Seeding test accounts
 
@@ -27,6 +27,10 @@ To create 20 confirmed test accounts with matching Discover profiles, set `SUPAB
 ## Profile editing and password recovery
 
 Apply [`supabase/migrations/20261116000002_profile_editing.sql`](./supabase/migrations/20261116000002_profile_editing.sql) to add the profile photo column, private profile read/update functions, and the per-user photo upload bucket. In Supabase Auth URL Configuration, set the Site URL to `https://thisoneliving.com` and add `https://thisoneliving.com/reset-password` to the redirect URL allowlist. Live password-recovery links return to this canonical site URL. For local development, also allow the exact Vite callback URL, usually `http://localhost:5173/reset-password` (and the equivalent `http://127.0.0.1:5173/reset-password` if you use that host); localhost requests continue to use their current origin.
+
+## Nationwide profiles
+
+After applying the existing core, discovery, connections, profile-editing, community, messaging, social-feed, and notifications migrations, apply [`supabase/migrations/20261201000000_nationwide_profiles.sql`](./supabase/migrations/20261201000000_nationwide_profiles.sql). It sets Nigeria as the profile country, makes state/LGA/city optional, updates member search and profile functions, and removes state-specific group behavior. Existing profile locations are preserved. Discovery can optionally filter by any Nigerian state.
 
 ## Account activity log
 
