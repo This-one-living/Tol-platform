@@ -32,6 +32,12 @@ Apply [`supabase/migrations/20261116000002_profile_editing.sql`](./supabase/migr
 
 After applying the existing core, discovery, connections, profile-editing, community, messaging, social-feed, and notifications migrations, apply [`supabase/migrations/20261201000000_nationwide_profiles.sql`](./supabase/migrations/20261201000000_nationwide_profiles.sql). It sets Nigeria as the profile country, makes state/LGA/city optional, updates member search and profile functions, and removes state-specific group behavior. Existing profile locations are preserved. Discovery can optionally filter by any Nigerian state.
 
+## Community chat
+
+After the nationwide migration, apply [`supabase/migrations/20261201000001_community_chat.sql`](./supabase/migrations/20261201000001_community_chat.sql). Each General or niche community then has its own persistent, real-time chat. Only members can read or send messages; joining a group unlocks its chat.
+
+Apply [`supabase/migrations/20261201000002_limit_community_memberships.sql`](./supabase/migrations/20261201000002_limit_community_memberships.sql) after the chat migration. It keeps each member in General plus at most one niche community, preserves their current niche when possible, and requires them to leave their current niche group before switching.
+
 ## Account activity log
 
 Apply [`supabase/migrations/20261116000003_account_activity_log.sql`](./supabase/migrations/20261116000003_account_activity_log.sql) to enable the account activity history in Settings. It records successful sign-ins/outs, account creation, profile/password changes, and group membership changes. It does not record message content.

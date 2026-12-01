@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Search, Tag, UsersRound } from 'lucide-react'
+import { MessageCircle, Search, Tag, UsersRound } from 'lucide-react'
+import CommunityChat from '../components/CommunityChat'
 import { supabase } from '../lib/supabase'
 import { recordAccountActivity } from '../lib/activity'
 import './Communities.css'
@@ -23,6 +24,7 @@ export default function Communities() {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<GroupFilter>('all')
   const [busyGroupId, setBusyGroupId] = useState('')
+  const [openChatId, setOpenChatId] = useState('')
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -83,6 +85,7 @@ export default function Communities() {
       return matchesText && matchesFilter
     })
   }, [filter, groups, search])
+  const hasNicheMembership = groups.some((group) => group.group_type === 'niche' && group.is_member)
 
   const toggleMembership = async (group: CommunityGroup) => {
     if (!supabase || busyGroupId) return
@@ -106,6 +109,7 @@ export default function Communities() {
           }
         : item,
       ))
+      if (group.is_member && openChatId === group.group_id) setOpenChatId('')
       const activityError = await recordAccountActivity(
         group.is_member ? 'left_group' : 'joined_group',
         group.group_id,
@@ -153,7 +157,7 @@ export default function Communities() {
         <div>
           <p className="communities-eyebrow">Find your people</p>
           <h1>Communities</h1>
-          <p className="muted">Every member is part of General. Join groups based on your interests and expertise.</p>
+          <p className="muted">You can belong to General and one other community. Leave your current community to switch.</p>
         </div>
       </header>
 
@@ -198,6 +202,7 @@ export default function Communities() {
       <div className="community-grid">
         {visibleGroups.map((group) => {
           const isGeneral = group.group_type === 'general'
+          const membershipLimitReached = group.group_type === 'niche' && !group.is_member && hasNicheMembership
           const Icon = isGeneral ? UsersRound : Tag
           return (
             <article className="community-card card" key={group.group_id}>
@@ -220,15 +225,34 @@ export default function Communities() {
               <button
                 className={group.is_member || isGeneral ? 'btn btn-secondary btn-block' : 'btn btn-primary btn-block'}
                 type="button"
-                disabled={!!busyGroupId || isGeneral}
+                disabled={!!busyGroupId || isGeneral || membershipLimitReached}
                 onClick={() => void toggleMembership(group)}
               >
                 {isGeneral
                   ? 'Always included'
                   : busyGroupId === group.group_id
                     ? 'Updating…'
-                    : group.is_member ? 'Leave group' : 'Join group'}
+                    : group.is_member
+                      ? 'Leave group'
+                      : membershipLimitReached ? 'Leave your current community to switch' : 'Join group'}
               </button>
+              {group.is_member && (
+                <button
+                  className="btn btn-secondary btn-block"
+                  type="button"
+                  onClick={() => setOpenChatId((current) => current === group.group_id ? '' : group.group_id)}
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  {openChatId === group.group_id ? 'Close chat' : 'Open community chat'}
+                </button>
+              )}
+              {openChatId === group.group_id && (
+                <CommunityChat
+                  groupId={group.group_id}
+                  groupName={group.group_value}
+                  onClose={() => setOpenChatId('')}
+                />
+              )}
             </article>
           )
         })}
